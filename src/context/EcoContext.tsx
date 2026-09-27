@@ -10,6 +10,12 @@ import { calculateOnboardingFootprint, recalculateWithVerifiedActions } from '..
 import { generateHistoricalConsistency } from '../services/consistencyEngine';
 import { computeGardenState } from '../services/gardenEngine';
 import { evaluateVerificationSignals } from '../services/verificationEngine';
+import {
+  UserLocation,
+  DEFAULT_LOCATION,
+  getCurrentGpsLocation,
+  searchRealLocations,
+} from '../services/locationService';
 
 export type PageView =
   | 'landing'
@@ -37,6 +43,17 @@ interface EcoContextType {
   impactLedger: ImpactLedgerItem[];
   currentPage: PageView;
   setCurrentPage: (page: PageView) => void;
+  // Real Location & Context State
+  currentLocation: UserLocation;
+  setLocation: (location: UserLocation) => void;
+  useGpsLocation: () => Promise<void>;
+  searchLocations: (query: string) => Promise<UserLocation[]>;
+  locationError: string | null;
+  isLocationLoading: boolean;
+  isLocationModalOpen: boolean;
+  openLocationModal: () => void;
+  closeLocationModal: () => void;
+  // Assistants & Modals
   isEcoGuideOpen: boolean;
   openEcoGuide: () => void;
   closeEcoGuide: () => void;
@@ -150,6 +167,16 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isEcoGuideOpen, setIsEcoGuideOpen] = useState(false);
   const [isEcoGeniusChatOpen, setIsEcoGeniusChatOpen] = useState(false);
 
+  // Real Central Location State & Persistence
+  const [currentLocation, setCurrentLocationState] = useState<UserLocation>(() => {
+    const saved = localStorage.getItem('ecosahara_location');
+    return saved ? JSON.parse(saved) : DEFAULT_LOCATION;
+  });
+
+  const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+  const [isLocationLoading, setIsLocationLoading] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
+
   const [user, setUser] = useState<UserProfile>(() => {
     const saved = localStorage.getItem('ecosahara_user');
     return saved ? JSON.parse(saved) : DEMO_USER_PROFILE;
@@ -183,6 +210,16 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const gardenState = computeGardenState(summary, verifiedActions, user.consistencyStreakDays);
 
+  // Persist Location to localStorage and sync user state
+  useEffect(() => {
+    localStorage.setItem('ecosahara_location', JSON.stringify(currentLocation));
+    setUser(prev => ({
+      ...prev,
+      city: currentLocation.city,
+      location: currentLocation.formattedAddress,
+    }));
+  }, [currentLocation]);
+
   useEffect(() => {
     localStorage.setItem('ecosahara_user', JSON.stringify(user));
   }, [user]);
@@ -194,6 +231,35 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     localStorage.setItem('ecosahara_ledger', JSON.stringify(impactLedger));
   }, [impactLedger]);
+
+  const setLocation = (loc: UserLocation) => {
+    setCurrentLocationState(loc);
+    setLocationError(null);
+    showToast(`Location updated to ${loc.formattedAddress}`, 'success');
+  };
+
+  const useGpsLocation = async () => {
+    setIsLocationLoading(true);
+    setLocationError(null);
+    try {
+      const gpsLoc = await getCurrentGpsLocation();
+      setLocation(gpsLoc);
+    } catch (err: any) {
+      const errorMsg = err.message || 'GPS location permission denied.';
+      setLocationError(errorMsg);
+      showToast(errorMsg, 'error');
+      throw err;
+    } finally {
+      setIsLocationLoading(false);
+    }
+  };
+
+  const searchLocations = (query: string) => {
+    return searchRealLocations(query);
+  };
+
+  const openLocationModal = () => setIsLocationModalOpen(true);
+  const closeLocationModal = () => setIsLocationModalOpen(false);
 
   const showToast = (message: string, type: 'success' | 'info' | 'error' = 'success') => {
     setToast({ message, type });
@@ -281,10 +347,12 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setOnboardingAnswers(DEMO_ONBOARDING_ANSWERS);
     setVerifiedActions(INITIAL_VERIFIED_ACTIONS);
     setImpactLedger(INITIAL_IMPACT_LEDGER);
+    setCurrentLocationState(DEFAULT_LOCATION);
     localStorage.removeItem('ecosahara_user');
     localStorage.removeItem('ecosahara_actions');
     localStorage.removeItem('ecosahara_ledger');
-    showToast('Reset to default demo state for Aarav (Pune)', 'info');
+    localStorage.removeItem('ecosahara_location');
+    showToast('Reset to default demo state for Pune', 'info');
   };
 
   const toggleFamilyMode = () => {
@@ -319,6 +387,15 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         impactLedger,
         currentPage,
         setCurrentPage,
+        currentLocation,
+        setLocation,
+        useGpsLocation,
+        searchLocations,
+        locationError,
+        isLocationLoading,
+        isLocationModalOpen,
+        openLocationModal,
+        closeLocationModal,
         isEcoGuideOpen,
         openEcoGuide,
         closeEcoGuide,

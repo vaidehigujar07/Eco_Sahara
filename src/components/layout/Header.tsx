@@ -5,7 +5,16 @@ import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 
 export const Header: React.FC = () => {
-  const { user, currentPage, setCurrentPage, toggleFamilyMode, resetDemoData, openEcoGuide, openEcoGeniusChat } = useEco();
+  const {
+    user,
+    currentPage,
+    setCurrentPage,
+    currentLocation,
+    openLocationModal,
+    toggleFamilyMode,
+    resetDemoData,
+    openEcoGeniusChat,
+  } = useEco();
 
   const navItems: { id: PageView; label: string; icon: React.ReactNode }[] = [
     { id: 'dashboard', label: 'Dashboard', icon: <BarChart2 className="w-4 h-4" /> },
@@ -19,11 +28,11 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-sand-100/90 backdrop-blur-md border-b border-sand-300/70">
+    <header className="sticky top-0 z-40 bg-sand-100/90 backdrop-blur-md border-b border-sand-300/70 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <button
               onClick={() => setCurrentPage('landing')}
               className="flex items-center gap-3 group text-left focus:outline-none"
@@ -40,31 +49,25 @@ export const Header: React.FC = () => {
                 </span>
               </div>
             </button>
-
-            {/* Desktop Nav Items */}
-            <nav className="hidden xl:flex items-center gap-1">
-              {navItems.map(item => {
-                const isActive = currentPage === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setCurrentPage(item.id)}
-                    className={`flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold rounded-xl transition-all ${
-                      isActive
-                        ? 'bg-forest-700 text-sand-50 shadow-subtle'
-                        : 'text-charcoal-700 hover:text-forest-900 hover:bg-sand-200/80'
-                    }`}
-                  >
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
           </div>
 
-          {/* User Controls & Chatbots */}
+          {/* User Controls, Location Chip & Chatbots */}
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Real Location Selector Trigger Chip */}
+            <button
+              onClick={openLocationModal}
+              title="Change active location or use GPS"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-forest-300/80 bg-forest-50/70 text-forest-900 text-xs font-bold hover:bg-forest-100 transition-colors shadow-xs"
+            >
+              <MapPin className="w-3.5 h-3.5 text-forest-700 shrink-0" />
+              <span className="truncate max-w-[120px] sm:max-w-[180px]">
+                {currentLocation.city}, {currentLocation.state}
+              </span>
+              <Badge variant={currentLocation.isGpsSource ? 'forest' : 'sage'} size="sm" className="hidden md:inline-flex">
+                {currentLocation.isGpsSource ? 'GPS' : 'GEO'}
+              </Badge>
+            </button>
+
             {/* EcoGenius AI Trigger Button */}
             <Button
               variant="primary"
@@ -100,7 +103,7 @@ export const Header: React.FC = () => {
             <div className="flex items-center gap-2 pl-2 border-l border-sand-300">
               <div className="text-right hidden sm:block">
                 <span className="block text-xs font-bold text-charcoal-900">{user.name}</span>
-                <span className="block text-[10px] text-charcoal-500">{user.city} • Top {user.impactRankPercentile}%</span>
+                <span className="block text-[10px] text-charcoal-500">{currentLocation.city} • Top {user.impactRankPercentile}%</span>
               </div>
               <div className="w-8 h-8 rounded-full bg-forest-100 border border-forest-300 text-forest-800 flex items-center justify-center text-base font-bold shadow-subtle">
                 {user.avatarSymbol || '🌿'}
