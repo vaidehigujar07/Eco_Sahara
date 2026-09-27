@@ -19,7 +19,7 @@ export const EcoGeniusChatbot: React.FC<EcoGeniusChatbotProps> = ({ isOpen, onCl
     {
       id: 'msg_welcome',
       sender: 'ecogenius',
-      text: `Hello ${user.name}! I am EcoGenius AI, your personal climate & environmental assistant. Ask me anything about your carbon footprint, Pune Metro routes, AC thermostat savings, or climate science!`,
+      text: `Hello ${user.name}! I am EcoGenius FAQ's, your personal climate & environmental assistant. Ask me anything about your carbon footprint, Pune Metro routes, AC thermostat savings, or climate science!`,
       timestamp: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
       citedFacts: [
         { label: 'Your Daily Footprint', value: `${summary.todayKg} kg CO₂e` },
@@ -67,7 +67,7 @@ export const EcoGeniusChatbot: React.FC<EcoGeniusChatbotProps> = ({ isOpen, onCl
                 <Bot className="w-5 h-5 text-sage-200" />
               </div>
               <div>
-                <h3 className="text-xl font-serif font-bold text-charcoal-900 leading-none">EcoGenius AI</h3>
+                <h3 className="text-xl font-serif font-bold text-charcoal-900 leading-none">EcoGenius FAQ's</h3>
                 <span className="text-[10px] uppercase font-bold text-forest-700 tracking-wider">
                   Environmental & Climate Assistant
                 </span>
@@ -148,7 +148,7 @@ export const EcoGeniusChatbot: React.FC<EcoGeniusChatbotProps> = ({ isOpen, onCl
                 type="text"
                 value={inputQuery}
                 onChange={e => setInputQuery(e.target.value)}
-                placeholder="Ask EcoGenius AI any climate query..."
+                placeholder="Ask EcoGenius FAQ's any climate query..."
                 className="flex-1 px-4 py-2.5 bg-white border border-sand-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-forest-600 text-charcoal-900"
               />
               <Button type="submit" variant="primary" size="sm" icon={<Send className="w-4 h-4 text-sage-200" />}>

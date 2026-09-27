@@ -68,14 +68,14 @@ export const Header: React.FC = () => {
               </Badge>
             </button>
 
-            {/* EcoGenius AI Trigger Button */}
+            {/* EcoGenius FAQ's Trigger Button */}
             <Button
               variant="primary"
               size="sm"
               onClick={openEcoGeniusChat}
               icon={<Bot className="w-4 h-4 text-sage-200" />}
             >
-              EcoGenius AI
+              EcoGenius FAQ's
             </Button>
 
             {/* Privacy Center Shortcut */}

@@ -112,92 +112,272 @@ export const IsometricGarden: React.FC<IsometricGardenProps> = ({ gardenState })
       {/* SUBTAB 1: ISOMETRIC CANVAS VISUALIZER */}
       {activeSubTab === 'visual' && (
         <div className="relative w-full h-80 sm:h-96 my-2 flex items-center justify-center rounded-3xl bg-sand-200/40 border border-sand-300/60 overflow-hidden shadow-inner">
-          <svg viewBox="0 0 800 500" className="w-full h-full object-contain" aria-hidden="true">
-            <defs>
-              <linearGradient id="desertSoil" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#EAE4D7" />
-                <stop offset="100%" stopColor="#D8CDB9" />
-              </linearGradient>
+          <svg viewBox="0 0 800 500" className="w-full h-full object-contain">
+  <defs>
+    <linearGradient id="gardenSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stopColor="#F7F1E5" />
+      <stop offset="100%" stopColor="#E8EFE8" />
+    </linearGradient>
 
-              <linearGradient id="nourishedSoil" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#A0B9AC" />
-                <stop offset="50%" stopColor="#7A9A8B" />
-                <stop offset="100%" stopColor="#4E8865" />
-              </linearGradient>
+    <linearGradient id="gardenSoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor={level >= 5 ? "#527A55" : level >= 3 ? "#78966F" : level >= 2 ? "#A7B79B" : "#D8CDB9"} />
+      <stop offset="100%" stopColor={level >= 5 ? "#31563A" : level >= 3 ? "#5F7F61" : level >= 2 ? "#879B83" : "#BBA88E"} />
+    </linearGradient>
 
-              <linearGradient id="oasisWater" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#9AC2CB" />
-                <stop offset="100%" stopColor="#4A7C89" />
-              </linearGradient>
-            </defs>
+    <linearGradient id="gardenWater" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#A8D5DD" />
+      <stop offset="100%" stopColor="#4D8792" />
+    </linearGradient>
 
-            {/* Atmosphere Sun */}
-            <circle cx="400" cy="80" r="180" fill="#FAF7F0" opacity="0.8" />
-            <circle cx="400" cy="80" r="80" fill="#F2D5C2" opacity="0.3" />
+    <filter id="gardenShadow">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" floodOpacity="0.15" />
+    </filter>
 
-            {/* Isometric Ground Diamond Plate */}
-            <polygon
-              points="400,120 700,270 400,420 100,270"
-              fill={level >= 2 ? 'url(#nourishedSoil)' : 'url(#desertSoil)'}
-              stroke="#C4D7CC"
-              strokeWidth="2"
-            />
+    <style>
+      {`
+        .garden-float {
+          animation: gardenFloat 3.5s ease-in-out infinite;
+          transform-box: fill-box;
+          transform-origin: center;
+        }
 
-            {/* Extruded Soil Edge */}
-            <polygon points="100,270 400,420 400,445 100,295" fill="#8C5E47" opacity="0.8" />
-            <polygon points="400,420 700,270 700,295 400,445" fill="#6B4431" opacity="0.9" />
+        .garden-sway {
+          animation: gardenSway 4s ease-in-out infinite;
+          transform-box: fill-box;
+          transform-origin: bottom center;
+        }
 
-            {/* Stage 1 SEED */}
-            {stage === 'SEED' && (
-              <circle cx="400" cy="270" r="6" fill="#6B4431" stroke="#D9A27F" strokeWidth="2" />
-            )}
+        .garden-water {
+          animation: gardenWater 3s ease-in-out infinite;
+        }
 
-            {/* Stage 2 SPROUT */}
-            {level >= 2 && (
-              <ellipse cx="400" cy="300" rx="90" ry="45" fill="url(#oasisWater)" opacity="0.85" stroke="#DDEEF2" strokeWidth="3" />
-            )}
+        .garden-glow {
+          animation: gardenGlow 2.5s ease-in-out infinite;
+        }
 
-            {/* Stage 3 PLANTS */}
-            <g transform="translate(360, 160)">
-              <path d="M 38 110 L 42 70 L 46 110 Z" fill="#6B4431" />
-              <circle cx="42" cy="60" r="28" fill="#325E47" opacity="0.9" />
-              <circle cx="28" cy="70" r="22" fill="#4E8865" opacity="0.8" />
-              <circle cx="58" cy="68" r="20" fill="#254836" opacity="0.85" />
-            </g>
+        @keyframes gardenFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-5px); }
+        }
 
-            {/* Stage 4 TREES & SHRUBS */}
-            {level >= 3 && (
-              <>
-                <g transform="translate(240, 220)">
-                  <circle cx="20" cy="40" r="14" fill="#8FB996" />
-                  <circle cx="34" cy="44" r="10" fill="#325E47" />
-                  <circle cx="26" cy="32" r="5" fill="#D9A27F" />
-                </g>
-                <g transform="translate(520, 230)">
-                  <circle cx="20" cy="40" r="16" fill="#4E8865" />
-                  <circle cx="15" cy="35" r="4" fill="#F2D5C2" />
-                  <circle cx="26" cy="38" r="4" fill="#D9A27F" />
-                </g>
-              </>
-            )}
+        @keyframes gardenSway {
+          0%, 100% { transform: rotate(-1deg); }
+          50% { transform: rotate(1deg); }
+        }
 
-            {/* Stage 5 THRIVING ECOSYSTEM & BAMBOO */}
-            {level >= 4 && (
-              <g transform="translate(470, 140)">
-                <rect x="20" y="30" width="4" height="70" fill="#8FB996" rx="2" />
-                <rect x="30" y="20" width="5" height="80" fill="#4E8865" rx="2" />
-                <rect x="42" y="35" width="4" height="65" fill="#8FB996" rx="2" />
-              </g>
-            )}
+        @keyframes gardenWater {
+          0%, 100% { opacity: .72; }
+          50% { opacity: 1; }
+        }
 
-            {/* Stage 6 FOREST & BUTTERFLIES */}
-            {level >= 5 && (
-              <>
-                <circle cx="380" cy="200" r="4" fill="#D9A27F" className="animate-ping" />
-                <circle cx="440" cy="220" r="4" fill="#4E8865" className="animate-ping" />
-              </>
-            )}
-          </svg>
+        @keyframes gardenGlow {
+          0%, 100% { opacity: .45; }
+          50% { opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .garden-float,
+          .garden-sway,
+          .garden-water,
+          .garden-glow {
+            animation: none;
+          }
+        }
+      `}
+    </style>
+  </defs>
+
+  {/* Soft ecosystem atmosphere */}
+  <rect x="0" y="0" width="800" height="500" fill="url(#gardenSky)" rx="28" />
+
+  {/* Sun */}
+  <circle cx="650" cy="85" r="48" fill="#F2D5A7" opacity=".55" />
+  <circle cx="650" cy="85" r="30" fill="#F5D28B" opacity=".75" className="garden-glow" />
+
+  {/* Ground */}
+  <polygon
+    points="400,110 715,270 400,430 85,270"
+    fill="url(#gardenSoil)"
+    stroke="#B7CDBB"
+    strokeWidth="3"
+    filter="url(#gardenShadow)"
+  />
+
+  {/* Ground edge */}
+  <polygon points="85,270 400,430 400,452 85,292" fill="#805B43" opacity=".65" />
+  <polygon points="400,430 715,270 715,292 400,452" fill="#604333" opacity=".75" />
+
+  {/* Small soil details */}
+  <g opacity=".35">
+    <circle cx="250" cy="290" r="3" fill="#46372D" />
+    <circle cx="300" cy="330" r="2" fill="#46372D" />
+    <circle cx="510" cy="310" r="3" fill="#46372D" />
+    <circle cx="560" cy="270" r="2" fill="#46372D" />
+    <circle cx="450" cy="350" r="2" fill="#46372D" />
+  </g>
+
+  {/* LEVEL 1: SEED */}
+  {level < 2 && (
+    <g className="garden-float">
+      <ellipse cx="400" cy="275" rx="22" ry="11" fill="#674532" />
+      <ellipse cx="397" cy="270" rx="8" ry="5" fill="#D7A46D" />
+    </g>
+  )}
+
+  {/* LEVEL 2: SPROUT */}
+  {level >= 2 && (
+    <g className="garden-sway">
+      <path d="M400 290 C398 270 400 250 404 230" fill="none" stroke="#477A4D" strokeWidth="6" strokeLinecap="round" />
+      <ellipse cx="390" cy="242" rx="18" ry="9" fill="#6DA66F" transform="rotate(-25 390 242)" />
+      <ellipse cx="414" cy="250" rx="18" ry="9" fill="#4F8D58" transform="rotate(25 414 250)" />
+    </g>
+  )}
+
+  {/* LEVEL 3: PLANTS */}
+  {level >= 3 && (
+    <>
+      <g className="garden-sway">
+        <path d="M245 305 L250 255" stroke="#477A4D" strokeWidth="5" />
+        <ellipse cx="240" cy="265" rx="17" ry="8" fill="#5E9C63" transform="rotate(-30 240 265)" />
+        <ellipse cx="260" cy="278" rx="17" ry="8" fill="#78AE70" transform="rotate(25 260 278)" />
+      </g>
+
+      <g className="garden-sway">
+        <path d="M540 320 L545 270" stroke="#477A4D" strokeWidth="5" />
+        <ellipse cx="535" cy="278" rx="18" ry="8" fill="#5E9C63" transform="rotate(-25 535 278)" />
+        <ellipse cx="555" cy="288" rx="17" ry="8" fill="#78AE70" transform="rotate(28 555 288)" />
+      </g>
+
+      <g opacity=".9">
+        <circle cx="330" cy="325" r="9" fill="#7BAF70" />
+        <circle cx="350" cy="315" r="12" fill="#5F965F" />
+        <circle cx="470" cy="325" r="11" fill="#6DA568" />
+        <circle cx="490" cy="315" r="9" fill="#86B878" />
+      </g>
+
+      <g fill="#D99A78">
+        <circle cx="285" cy="300" r="4" />
+        <circle cx="515" cy="300" r="4" />
+        <circle cx="360" cy="340" r="4" />
+      </g>
+    </>
+  )}
+
+  {/* LEVEL 4: YOUNG TREES */}
+  {level >= 4 && (
+    <>
+      <g className="garden-sway">
+        <rect x="205" y="190" width="18" height="105" rx="7" fill="#76503A" />
+        <circle cx="214" cy="175" r="45" fill="#356448" />
+        <circle cx="182" cy="195" r="27" fill="#4D8158" />
+        <circle cx="245" cy="197" r="30" fill="#5D9562" />
+        <circle cx="215" cy="145" r="27" fill="#6EA36C" />
+      </g>
+
+      <g className="garden-sway">
+        <rect x="575" y="195" width="16" height="100" rx="7" fill="#76503A" />
+        <circle cx="583" cy="180" r="42" fill="#315D43" />
+        <circle cx="555" cy="195" r="27" fill="#4E8758" />
+        <circle cx="610" cy="198" r="29" fill="#639B63" />
+      </g>
+
+      <g opacity=".9">
+        <path d="M150 325 Q175 295 195 325" fill="none" stroke="#477A4D" strokeWidth="9" strokeLinecap="round" />
+        <path d="M600 325 Q625 292 650 325" fill="none" stroke="#477A4D" strokeWidth="9" strokeLinecap="round" />
+      </g>
+    </>
+  )}
+
+  {/* LEVEL 5: THRIVING ECOSYSTEM */}
+  {level >= 5 && (
+    <>
+      {/* Pond */}
+      <ellipse cx="420" cy="350" rx="105" ry="35" fill="url(#gardenWater)" className="garden-water" stroke="#DDEEF2" strokeWidth="3" />
+      <path d="M355 348 Q420 330 485 348" fill="none" stroke="#E8FAFC" strokeWidth="3" opacity=".65" />
+      <path d="M380 360 Q420 348 460 360" fill="none" stroke="#E8FAFC" strokeWidth="2" opacity=".5" />
+
+      {/* Bamboo */}
+      <g className="garden-sway">
+        <rect x="480" y="205" width="7" height="105" rx="3" fill="#5E8F58" />
+        <rect x="494" y="190" width="7" height="120" rx="3" fill="#78A86A" />
+        <rect x="508" y="212" width="7" height="98" rx="3" fill="#4E8152" />
+        <path d="M480 225 H487 M494 220 H501 M508 238 H515" stroke="#3F6D45" strokeWidth="3" />
+      </g>
+
+      {/* Shrubs */}
+      <g>
+        <circle cx="300" cy="330" r="22" fill="#4C8153" />
+        <circle cx="325" cy="335" r="18" fill="#659A5D" />
+        <circle cx="530" cy="330" r="20" fill="#4C8153" />
+        <circle cx="555" cy="335" r="18" fill="#659A5D" />
+      </g>
+    </>
+  )}
+
+  {/* LEVEL 6: FOREST + BIODIVERSITY */}
+  {level >= 6 && (
+    <>
+      {/* Large forest trees */}
+      <g className="garden-sway">
+        <rect x="105" y="145" width="22" height="150" rx="8" fill="#654735" />
+        <circle cx="116" cy="125" r="55" fill="#294F39" />
+        <circle cx="75" cy="155" r="36" fill="#3F7350" />
+        <circle cx="155" cy="155" r="38" fill="#4E8758" />
+        <circle cx="116" cy="92" r="34" fill="#5D9562" />
+      </g>
+
+      <g className="garden-sway">
+        <rect x="650" y="150" width="21" height="145" rx="8" fill="#654735" />
+        <circle cx="660" cy="130" r="52" fill="#294F39" />
+        <circle cx="625" cy="160" r="34" fill="#3F7350" />
+        <circle cx="700" cy="160" r="37" fill="#4E8758" />
+      </g>
+
+      {/* Reeds */}
+      <g stroke="#477A4D" strokeWidth="5" strokeLinecap="round">
+        <path d="M330 365 L325 335" />
+        <path d="M345 365 L350 330" />
+        <path d="M500 365 L495 333" />
+        <path d="M515 365 L520 335" />
+      </g>
+
+      {/* Birds */}
+      <g fill="none" stroke="#36584A" strokeWidth="3" strokeLinecap="round">
+        <path d="M300 125 Q308 117 316 125 Q324 117 332 125" />
+        <path d="M510 115 Q518 107 526 115 Q534 107 542 115" />
+      </g>
+
+      {/* Butterflies / biodiversity */}
+      <g className="garden-float">
+        <circle cx="270" cy="205" r="5" fill="#D99A78" />
+        <circle cx="280" cy="205" r="5" fill="#E5B16B" />
+        <circle cx="275" cy="212" r="3" fill="#624B3A" />
+      </g>
+
+      <g className="garden-float">
+        <circle cx="550" cy="170" r="5" fill="#8FB996" />
+        <circle cx="560" cy="170" r="5" fill="#D99A78" />
+        <circle cx="555" cy="177" r="3" fill="#624B3A" />
+      </g>
+
+      {/* Fireflies */}
+      <g fill="#F4D77A" className="garden-glow">
+        <circle cx="370" cy="180" r="3" />
+        <circle cx="440" cy="155" r="3" />
+        <circle cx="590" cy="240" r="3" />
+        <circle cx="230" cy="235" r="3" />
+      </g>
+    </>
+  )}
+
+  {/* Stage label inside the ecosystem */}
+  <g>
+    <rect x="300" y="55" width="200" height="38" rx="19" fill="white" opacity=".92" />
+    <text x="400" y="80" textAnchor="middle" fontSize="14" fontWeight="700" fill="#31563A">
+      {stageTitle.replace(/^Stage [0-9]+:\s*/, '')}
+    </text>
+  </g>
+</svg>
 
           {/* Ambient Overlay */}
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-sand-300/80 text-xs">

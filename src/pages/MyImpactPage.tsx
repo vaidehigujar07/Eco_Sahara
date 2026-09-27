@@ -13,6 +13,48 @@ import { VERIFIED_PROJECTS_CATALOG } from '../services/projectsService';
 import { Tabs } from '../components/ui/Tabs';
 import { MapPin, Award, ShieldCheck, Share2, CheckCircle2, Info, ExternalLink } from 'lucide-react';
 
+
+const getImpactFallbackImage = (category: string) => {
+  const backgrounds: Record<string, { sky: string; ground: string; accent: string; title: string }> = {
+    forestation: {
+      sky: '#DDEFE0',
+      ground: '#6E9B68',
+      accent: '#315E47',
+      title: 'Native Forest Restoration',
+    },
+    water_restoration: {
+      sky: '#D9EEF2',
+      ground: '#6EA5AD',
+      accent: '#315F68',
+      title: 'Water Restoration',
+    },
+    renewable_energy: {
+      sky: '#F7EBCB',
+      ground: '#A8B77A',
+      accent: '#D28B3F',
+      title: 'Clean Renewable Energy',
+    },
+  };
+
+  const theme = backgrounds[category] || backgrounds.forestation;
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+      <rect width="800" height="450" fill="${theme.sky}"/>
+      <circle cx="650" cy="100" r="55" fill="#F4D47B" opacity=".85"/>
+      <path d="M0 300 Q180 220 360 300 T800 280 V450 H0Z" fill="${theme.ground}"/>
+      <path d="M0 350 Q200 270 400 350 T800 330 V450 H0Z" fill="${theme.accent}" opacity=".72"/>
+      <circle cx="170" cy="250" r="55" fill="${theme.accent}" opacity=".9"/>
+      <circle cx="125" cy="275" r="38" fill="${theme.accent}" opacity=".85"/>
+      <circle cx="220" cy="275" r="42" fill="${theme.accent}" opacity=".8"/>
+      <path d="M360 360 Q420 300 480 360 T600 360" fill="none" stroke="white" stroke-width="14" opacity=".5"/>
+      <text x="400" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#263D32">${theme.title}</text>
+    </svg>
+  `;
+
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+};
+
 export const MyImpactPage: React.FC = () => {
   const { user, summary, consistencyStats, impactLedger, showToast } = useEco();
 
@@ -84,7 +126,18 @@ export const MyImpactPage: React.FC = () => {
             {VERIFIED_PROJECTS_CATALOG.map(proj => (
               <Card key={proj.id} variant="default" className="p-0 overflow-hidden flex flex-col justify-between">
                 <div className="h-44 relative">
-                  <img src={proj.imageUrl} alt={proj.title} className="w-full h-full object-cover" />
+                  <img
+                    src={proj.imageUrl}
+                    alt={proj.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                    onError={(event) => {
+                      const image = event.currentTarget;
+                      if (image.dataset.fallbackApplied === 'true') return;
+                      image.dataset.fallbackApplied = 'true';
+                      image.src = getImpactFallbackImage(proj.category);
+                    }}
+                  />
                   <div className="absolute top-3 left-3">
                     <Badge variant="forest" size="sm">{proj.category.replace('_', ' ')}</Badge>
                   </div>
