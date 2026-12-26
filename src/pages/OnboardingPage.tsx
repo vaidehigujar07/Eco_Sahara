@@ -28,8 +28,8 @@ export const OnboardingPage: React.FC = () => {
   const [step, setStep] = useState<number>(0); // Step 0: Profile & Avatar
 
   // Profile Inputs
-  const [name, setName] = useState(user.name || 'Aarav Sharma');
-  const [email, setEmail] = useState(user.email || 'aarav.sharma@ecosahara.app');
+  const [name, setName] = useState(user.name || 'EcoSahara Explorer');
+  const [email, setEmail] = useState(user.email || 'demo@ecosahara.app');
   const [selectedAvatarId, setSelectedAvatarId] = useState(user.avatarId || 'avatar_neem');
 
   // Answers

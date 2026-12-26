@@ -11,7 +11,7 @@ export const FamilyPage: React.FC = () => {
   const { user, summary, toggleFamilyMode, setCurrentPage } = useEco();
 
   const familyMembers = [
-    { name: 'Aarav Sharma (You)', role: 'Primary Steward', savedKg: 64.2, status: 'Active', growthContrib: 'Pune Metro Transit' },
+    { name: 'EcoSahara Explorer (You)', role: 'Primary Steward', savedKg: 64.2, status: 'Active', growthContrib: 'Pune Metro Transit' },
     { name: 'Priya Sharma', role: 'Co-Steward', savedKg: 42.1, status: 'Active', growthContrib: 'AC 24°C Thermostat' },
     { name: 'Rohan Sharma', role: 'Student Member', savedKg: 21.4, status: 'Active', growthContrib: 'Bicycle Commute' },
     { name: 'Sunita Sharma', role: 'Senior Member', savedKg: 14.8, status: 'Active', growthContrib: 'Home Composting' },

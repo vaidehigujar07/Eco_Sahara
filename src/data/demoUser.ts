@@ -2,8 +2,8 @@ import { UserProfile, OnboardingAnswers } from '../types/user';
 
 export const DEMO_USER_PROFILE: UserProfile = {
   id: 'usr_aarav_sharma_01',
-  name: 'Aarav Sharma',
-  email: 'aarav.sharma@ecosahara.app',
+  name: 'EcoSahara Explorer',
+  email: 'demo@ecosahara.app',
   avatarId: 'avatar_neem',
   avatarName: 'Sahyadri Neem',
   avatarSymbol: '🌿',

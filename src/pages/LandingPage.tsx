@@ -95,7 +95,7 @@ export const LandingPage: React.FC = () => {
                 <div className="flex items-center justify-between border-b border-sand-200 pb-4">
                   <div>
                     <span className="text-[10px] uppercase font-bold text-charcoal-400 block">Pune Baseline Demo</span>
-                    <h3 className="text-lg font-serif font-bold text-charcoal-900">Aarav's Daily Footprint</h3>
+                    <h3 className="text-lg font-serif font-bold text-charcoal-900">A Household's Daily Footprint</h3>
                   </div>
                   <Badge variant="forest" size="sm">
                     Top 20% in Pune
@@ -338,7 +338,7 @@ export const LandingPage: React.FC = () => {
               Ready to make your choices lighter?
             </h2>
             <p className="text-base sm:text-lg text-charcoal-600 font-sans">
-              Join Aarav and thousands of households across Pune building verified consistency and nourishing native ecosystems.
+              Join thousands of households across Pune building verified consistency and nourishing native ecosystems.
             </p>
             <div className="pt-4 flex justify-center">
               <Button

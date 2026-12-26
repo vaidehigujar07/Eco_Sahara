@@ -41,7 +41,7 @@ export function calculateImpactRank(
   // Composite Rank Score = (Verified Reduction * 0.4) + (Baseline Improvement % * 0.3) + (Consistency % * 0.3)
   const compositeScore = verifiedSavedKg * 0.4 + Math.max(0, baselineImprovementPct) * 0.3 + consistencyScorePct * 0.3;
 
-  let percentile = 20; // Aarav baseline
+  let percentile = 20; // Demo baseline
   if (compositeScore >= 80) percentile = 5;
   else if (compositeScore >= 60) percentile = 15;
   else if (compositeScore >= 40) percentile = 25;

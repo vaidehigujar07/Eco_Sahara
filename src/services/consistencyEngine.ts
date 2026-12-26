@@ -64,7 +64,7 @@ export function generateHistoricalConsistency(
   const now = new Date();
 
   let streak = 0;
-  let maxStreak = 14; // Aarav baseline streak
+  let maxStreak = 14; // Demo baseline streak
   let totalScoreSum = 0;
   let daysImproving = 0;
   let verifiedDaysCount = 0;
@@ -77,7 +77,7 @@ export function generateHistoricalConsistency(
     const dayOfWeek = d.toLocaleDateString('en-US', { weekday: 'short' });
     const isWeekend = dayOfWeek === 'Sat' || fontWeekendCheck(dayOfWeek);
 
-    // Deterministic simulation pattern for Aarav
+    // Deterministic demo simulation pattern
     // Weekdays are strong (Metro commute), weekends have higher driving footprint
     let dayFootprint = isWeekend ? 21.4 : 17.8;
 

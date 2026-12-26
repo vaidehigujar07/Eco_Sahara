@@ -18,7 +18,7 @@ export interface CarbonReceiptCardProps {
 export const CarbonReceiptCard: React.FC<CarbonReceiptCardProps> = ({
   summary,
   dataState = 'VERIFIED',
-  userName = 'Aarav Sharma',
+  userName = 'EcoSahara Explorer',
   cityName = 'Pune',
 }) => {
   const [period, setPeriod] = useState<'daily' | 'weekly' | 'monthly'>('daily');

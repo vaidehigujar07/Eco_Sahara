@@ -55,7 +55,7 @@ export const COMMUNITY_LEADERBOARD_SEED: LeaderboardEntry[] = [
   },
   {
     rank: 4,
-    userName: 'Aarav Sharma (You)',
+    userName: 'EcoSahara Explorer (You)',
     avatarSymbol: '🌿',
     city: 'Pune',
     verifiedReductionKg: 68.6,

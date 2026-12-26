@@ -215,7 +215,7 @@ export function calculateOnboardingFootprint(answers: OnboardingAnswers): UserFo
   const biggestOpportunity = leaks[0];
 
   const personalTargetKg = answers.mode === 'family' ? 30.0 : 18.0;
-  const unoptimizedBaselineKg = 23.2; // Aarav's unoptimized initial baseline
+  const unoptimizedBaselineKg = 23.2; // Demo user's unoptimized initial baseline
 
   const budget: CarbonBudget = {
     currentKg: totalKg,
